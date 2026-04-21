@@ -13,9 +13,15 @@ def main():
   thread=Thread(target=print_serial_messages)
   thread.start()
 
-  while(True):
-    message=input()
-    r.send_message(message)
+  try:
+    while(True):
+      message=input()
+      r.send_message(message)
+  except:
+    print(traceback.format_exc())
+    
+  r.go_to_foetus_pos()
+  r.disable_motors()
 
 if __name__ == "__main__":
   main()
